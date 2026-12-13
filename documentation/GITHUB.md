@@ -13,4 +13,4 @@
 浓度更新：04_forecast/01_code/atlas_runtime/update_forecasts.ps1 -BatchDate YYYY-MM-DD。
 含健康风险的本轮12月完整更新：同目录update_health_risk.ps1 -BatchDate 2026-12-12 -BackgroundDirectory "你的o3_bg_data绝对路径"。分析不足的历史小时使用同批NASA预报补齐，页面明确标注。没有创建自动更新任务。
 
-本轮OpenAQ站点201个，单小时缺口插值。界面不显示站点总数在来源名称中；站点与行政区均只显示当前提前档实际用到的七天浓度折线。自动更新暂缓，网站仅在你Commit并Push后更新。
+本轮OpenAQ站点201个，单小时缺口插值。界面不显示站点总数在来源名称中；仅Health risk页面的站点与行政区显示当前提前档实际用到的七天浓度折线；Air pollution页面不显示折线图。自动更新暂缓，网站仅在你Commit并Push后更新。

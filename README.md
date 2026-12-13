@@ -8,7 +8,7 @@
 - Health risk历史来源：NASA GEOS-CF为行政区结果；OpenAQ为201固定站点。
 - OpenAQ当地7—12日每天至少20个未标记有效小时，连续缺失不超过1小时。123个小时采用左右紧邻真实观测均值补齐，无外推或NASA补值。
 - 参考值仅hist-nat、70、100 µg/m³；500次有符号AF均值与95%模拟区间。Natural仅14个hist-nat成员。
-- 站点与行政区图表都只展示当前提前档用到的七天：+1为7—13日，+2为8—14日，+3为9—15日。
+- 仅Health risk显示站点和行政区的七天浓度图表；Air pollution不显示折线图。AF图表只展示当前提前档用到的七天：+1为7—13日，+2为8—14日，+3为9—15日。
 - 保留Globe与Equal Earth；全球概览ADM0，选择国家后完整ADM0—2；OpenAQ国家背景ADM1＋ADM0粗线。
 - Map settings仅保留操作控件，说明放Methods & about。
 

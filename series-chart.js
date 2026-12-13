@@ -1,8 +1,8 @@
-/* Local daily concentration series shared by administrative and station cards. */
+/* Seven-day exposure series for Health risk cards only. */
 'use strict';
 window.AtlasSeries=Object.freeze({render(values,batch,lead,caption){
  const box=$('station-chart');box.replaceChildren();
- if(!batch||values.length!==9||!values.some(Number.isFinite)){box.hidden=true;return;}
+ if(state.metric!=='af'||!batch||values.length!==9||!values.some(Number.isFinite)){box.hidden=true;return;}
  const firstIndex=Number(lead)-1;values=values.slice(firstIndex,firstIndex+7);
  box.hidden=false;const W=340,H=145,left=32,top=14,bottom=118;
  const ymax=Math.max(100,Math.ceil(Math.max(...values.filter(Number.isFinite))*1.1/20)*20),X=i=>left+i*(W-left-9)/6,Y=v=>bottom-v/ymax*(bottom-top);
@@ -15,3 +15,5 @@ window.AtlasSeries=Object.freeze({render(values,batch,lead,caption){
  values.forEach((v,i)=>{if(Number.isFinite(v)){const e=add('circle',{cx:X(i),cy:Y(v),r:2.8,fill:i<observedDays?'#147b78':'#d38736'});const title=document.createElementNS(ns,'title');title.textContent=`${dates[i]}: ${v.toFixed(1)} µg/m³`;e.append(title);}add('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':10,fill:'#627578'},dates[i].slice(8));});
  box.append(textNode('Seven-day MDA8 · µg/m³','strong'),svg,textNode(caption,'small'));
 }});
+
+window.addEventListener('metricchange',()=>{if(state.metric!=='af'){const box=$('station-chart');box.hidden=true;box.replaceChildren();}});
