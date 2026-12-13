@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare local-day ozone MDA8 forecasts from CAMS, SILAM and NASA GEOS-CF across administrative areas, using WorldPop population weights.">
+  <title>Ozone Forecast Atlas</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=openaq201-seven-recovered-v3">
+  <script defer src="vendor/maplibre-gl.js"></script><script defer src="vendor/leaflet.js"></script><script defer src="vendor/proj4.js"></script>
+  <script defer src="paths.js?v=adm0-global-20261213-v1"></script><script defer src="equal-earth.js?v=adm0-global-20261213-v1"></script><script defer src="search.js?v=adm0-global-20261213-v1"></script><script defer src="boundary-full.js?v=adm0-global-20261213-v1"></script><script defer src="app.js?v=openaq201-seven-recovered-v3"></script><script defer src="scope.js?v=openaq201-seven-recovered-v3"></script><script defer src="ozone.js?v=refs70-100-recovered-v3"></script><script defer src="admin-ozone.js?v=openaq201-seven-recovered-v3"></script>
+<script defer src="globe.js?v=openaq201-seven-recovered-v3"></script>
+<script defer src="series-chart.js?v=openaq201-seven-recovered-v3"></script><script defer src="station-view.js?v=openaq201-seven-recovered-v3"></script>
+</head>
+<body>
+  <header class="header">
+    <a href="./" class="brand" aria-label="Ozone Forecast Atlas home"><span>OZONE <b>FORECAST ATLAS</b><small>GLOBAL OZONE & HEALTH</small></span></a>
+    <div class="header-right"><button id="about" class="about-button" aria-haspopup="dialog">Methods & about <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <div class="workspace">
+    <aside class="result-nav" aria-label="Result categories">
+      <h2 class="panel-heading">Explore</h2>
+      <div class="result-choices" role="group" aria-label="Result metric">
+        <button data-metric="concentration" aria-pressed="true"><span>Air pollution<small>Ozone MDA8</small></span></button>
+        <button data-metric="af" aria-pressed="false" title="Seven-day attributable fraction"><span>Health risk<small>Attributable fraction</small></span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="map-heading"><div><div id="breadcrumb" class="eyebrow">WORLD / GLOBAL OVERVIEW</div><h2 id="map-title">Global ozone forecasts</h2></div><button id="reset" class="outline-button"><span>◎</span> World view</button></div>
+      <p id="health-risk-note" class="health-risk-note" hidden>Seven-day AF relative to the selected reference exposure. Historical inputs include NASA analysis and same-batch forecast backfill.</p>
+      <div class="map-wrap">
+        <div id="map" role="region" aria-label="Interactive administrative boundary map"></div>
+        <div class="map-tag"><span class="dot"></span><span id="layer-label">ADM0 · Display overview</span></div>
+        <div id="loading" class="map-message" role="status">Loading world boundaries…</div>
+        <div id="map-hint" class="map-hint">Select a country to explore its boundaries <span>↗</span></div>
+        <div id="selection-card" class="selection-card" hidden>
+          <div class="card-top"><span class="eyebrow">SELECTED REGION</span><button id="clear-region" aria-label="Clear region selection">×</button></div>
+          <h3 id="selected-name"></h3><p id="selected-id" class="region-code"></p>
+          <button id="open-country-detail" class="text-button" hidden>View country detail</button>
+          <p id="selected-concentration" class="regional-value">Loading result…</p><p id="selected-interval" class="helper" hidden></p><div id="station-chart" hidden></div><p id="selected-method" class="helper"></p><p id="selected-population" class="helper"></p>
+        </div>
+        <div class="map-legend"><span><i class="legend-boundary"></i> Boundary</span><span><i class="legend-selected"></i> Selected area</span></div>
+        <div id="ozone-legend" class="ozone-legend" hidden><strong><span id="legend-measure">O₃ MDA8</span> <span id="legend-units">µg/m³</span></strong><div class="colour-ramp"></div><div class="ramp-ticks"><span>0</span><span>40</span><span>80</span><span>120</span><span>160+</span></div><small id="legend-note">Local day · Partial days included</small></div>
+      </div>
+      <footer class="context-bar"><div><span>Coverage</span><strong id="context-area">Global</strong></div><div><span>Region level</span><strong id="context-level">ADM0</strong></div><div><span>Areas</span><strong id="context-count">—</strong></div><div><span>Forecast date</span><strong id="context-date">—</strong></div><div><span>Lead</span><strong id="context-lead">+1</strong></div><div><span>Data source</span><strong id="context-source">—</strong></div><div class="context-status"><span class="dot"></span><p id="context-metric">Concentration · No data yet</p></div></footer>
+      <div class="source-line"><span id="source-short">geoBoundaries gbOpen · WorldPop 2026</span><button id="source-details" class="text-button">Sources & licences</button></div>
+    </main>
+    <aside class="sidebar visualization-panel" aria-label="Map settings">
+      <h2 class="panel-heading">Map settings</h2>
+      <section class="control-section">
+        <label class="field-label" for="geographic-scope">Geographic scope</label>
+        <select id="geographic-scope" disabled><option value="global">Global</option></select>
+        <div id="subregion-field" hidden><label class="field-label spaced" for="geographic-subregion">Subregion</label><select id="geographic-subregion"></select></div>
+        <div id="intermediate-field" hidden><label class="field-label spaced" for="geographic-intermediate">Intermediate region</label><select id="geographic-intermediate"></select></div>
+        <p id="scope-help" class="helper"></p>
+        <label class="field-label spaced" for="country-search">Country / region</label>
+        <div class="country-search-wrap">
+          <input type="search" id="country-search" placeholder="Loading countries…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="country-suggestions" aria-expanded="false" aria-describedby="country-search-status" disabled>
+          <div id="country-suggestions" class="search-suggestions" role="listbox" aria-label="Country search results" hidden></div>
+        </div>
+        <p id="country-search-status" class="helper search-status" role="status" aria-live="polite"></p>
+        <select id="country" aria-label="Choose country or region" disabled><option value="">Loading countries…</option></select>
+        <div id="admin-level-label" class="field-label spaced">Region level</div>
+        <div id="admin-level-picker" class="level-picker" role="group" aria-label="Region level">
+          <button data-level="0" aria-pressed="true">ADM0</button>
+          <button hidden disabled data-level="1" aria-pressed="false" disabled>ADM1<small>Level 1</small></button>
+          <button hidden disabled data-level="2" aria-pressed="false" disabled>ADM2<small>Level 2</small></button>
+        </div>
+        <p id="level-help" class="helper" hidden></p>
+        <label id="admin-region-label" class="field-label spaced" for="region">Administrative area</label>
+        <input type="search" id="region-search" placeholder="Choose a country first" autocomplete="off" aria-label="Search current administrative areas" aria-describedby="region-search-status" disabled>
+        <select id="region" disabled><option value="">Choose a country first</option></select>
+        <p id="region-search-status" class="helper search-status" role="status" aria-live="polite"></p>
+<div id="station-select-field" hidden><label for="station-select" class="field-label spaced">Station</label><select id="station-select"><option value="">Choose a station…</option></select></div>
+      </section>
+      <section class="control-section">
+        <label class="field-label" for="initialization-date">Forecast batch date</label>
+        <input type="text" id="initialization-date" readonly placeholder="Preparing forecast…">
+        <label class="field-label spaced" for="forecast-lead">Forecast lead</label>
+        <select id="forecast-lead">
+          <option value="1" selected>+1</option>
+          <option value="2">+2</option><option value="3">+3</option>
+        </select>
+        <label class="field-label spaced" for="forecast-source">Data source</label>
+        <select id="forecast-source"><option value="cams">CAMS</option><option value="silam">SILAM</option><option value="nasa">NASA GEOS-CF</option></select>
+        <div id="history-source-field" hidden><label class="field-label spaced" for="history-source">Historical data source</label><select id="history-source"><option value="nasa">NASA GEOS-CF</option><option value="station">OpenAQ</option></select></div>
+<div id="af-reference-field" hidden>
+          <label class="field-label spaced" for="af-reference">Reference exposure</label>
+          <select id="af-reference"><option value="histnat" selected>Natural background · hist-nat</option><option value="fixed70">70 µg/m³</option><option value="fixed100">100 µg/m³</option></select>
+          
+        </div>
+        <label class="field-label spaced" for="forecast-date">Target local date</label>
+        <input type="text" id="forecast-date" readonly placeholder="Preparing target date…" aria-describedby="date-help">
+        <p id="date-help" class="helper warning" role="status" hidden></p>
+        <div class="forecast-status"><p id="data-status" role="status">Loading forecast batch…</p><p id="coverage-status"></p><button id="latest-run" class="text-button" hidden>Latest forecast ↗</button></div>
+      </section>
+      <section class="control-section last-section">
+        <label class="field-label" for="pollutant">Pollutant</label>
+        <select id="pollutant"><option value="o3">O₃ · Ozone</option></select>
+        
+        <div class="field-label spaced">Projection</div><div class="projection-tag">Equal Earth</div><p id="display-coverage-note" class="helper">Data coverage: 84°N–60°S · Equal Earth clipped to coverage</p>
+      </section>
+    </aside>
+  </div>
+  <dialog id="info-dialog" aria-labelledby="info-title"><div class="dialog-head"><h2 id="info-title">Methods & about</h2><button id="close-dialog" class="close-dialog" aria-label="Close methods and information">×</button></div><div class="dialog-body">
+    <h3>Ozone Forecast Atlas</h3>
+    <p>Explore population-weighted local-day ozone MDA8 from CAMS, SILAM and NASA GEOS-CF. Select a data source, lead and administrative level. Globe and Equal Earth show the same regional results. Health risk shows seven-day attributable fractions relative to fixed 70 or 100 µg/m³, or natural hist-nat backgrounds, with 500 simulations. These intervals include ERF uncertainty and, for Natural, background-member uncertainty; interpolation uncertainty is not included.</p>
+    <h3>Forecast batches and target dates</h3>
+    <p>All three sources use the same UTC batch date T. CAMS uses the 00 UTC run; NASA GEOS-CF uses the 09 UTC run. SILAM is identified by its published batch-date folder; the NetCDF time origin is not treated as an initialization time. Leads +1, +2 and +3 refer to local calendar dates T+1, T+2 and T+3, not identical forecast-hour ranges across models. The target local date is read-only.</p>
+    <h3>Hourly data and units</h3>
+    <p>CAMS: lowest model level 137, native 0.4° grid, three-hour samples held constant for their following three hours; kg/kg multiplied by 1.184 × 10⁹. The 120-hour endpoint is not extended beyond the forecast range. SILAM: native 0.2° surface hourly means, stamped at the end of the averaging hour; native µg/m³ (EU) values are retained. NASA GEOS-CF v2: native 0.25° surface-layer AQC hourly means, stamped at the centre of the averaging hour; mol/mol multiplied by 10⁹ × 47.998 / 24.47, using 25°C and one atmosphere. These are different model surface-layer definitions. Units are displayed as µg/m³; the sources are not claimed to use identical reference-temperature conventions.</p>
+    <h3>Local-day MDA8</h3>
+    <p>Each native grid centre is matched to the same World_Time_Zones.shp numeric ZONE polygons used by the project's reanalysis. ZONE is floored to whole hours, fixed through the year, without daylight saving. Local time equals UTC plus the offset. The 0.75° reanalysis template is not reused for these grids. All ±180° endpoints query −179.9999° and +179.9999° at the same latitude: equal raw ZONE values use the common value, different values use the minus-180 side, then floor. Missing or ambiguous queries remain missing. Latitudes beyond ±89° remain missing.</p>
+    <p>For each target local day, all 24 hours must be valid. We calculate 17 eight-hour means fully inside the day, 00–08 through 16–24, and take the maximum. No cross-midnight windows, previous-run substitution or missing-hour filling is used. Grid MDA8 is calculated before regional population weighting.</p>
+    <h3>Population inside each administrative area</h3>
+    <p>WorldPop 2026 R2025A v1 (alpha) provides annual population estimates on approximately 1 km (30-arcsecond) pixels. It is not live population. Population is allocated using each pixel's exact intersection fraction with the complete administrative polygon, assuming uniform population within that small pixel. Counts are grouped onto each model's native concentration cells; the native regular grid is normalized only for coordinate floating-point precision. Regional MDA8 is the population-weighted mean of grid MDA8 using population inside that region, rather than whole cells selected by their centres. No-centre regions use the same intersection method, with no representative-point fallback. Zero-population or incomplete positive-population coverage yields no result. Cached weights are reused until population, geometry or model grid changes.</p>
+    <h3>Colour scale and missing data</h3>
+    <p>The fixed continuous 0–200 µg/m³ scale is shared by all sources, leads, regions and projections. Above 200 only the colour saturates; actual values are retained. Missing values are light grey and shown as “No data”; a real zero uses the lowest concentration colour. The colour scale is not a validated health-warning classification.</p>
+    <h3>Boundaries and map views</h3>
+    <p>geoBoundaries gbOpen ADM0, ADM1 and ADM2 are independent source layers. No administrative parent hierarchy is inferred. Global and continental views show ADM0 only. Select a country to enable ADM1 and ADM2, using complete source geometry. Population calculations also use complete source geometry. Display simplification never changes analytical population weights. Globe rotates interactively; Equal Earth preserves relative land area. Current displayed population-supported coverage is 84°N–60°S. Different source years, gaps and overlaps remain source limitations.</p>
+    <h3>Current boundary source</h3><div id="source-detail"></div>
+<p>World and country layers use <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries gbOpen</a>, with source-specific licences and reference years. Taiwan, Hong Kong and Macao are included within China. The TWN source's county layer is mapped to China's ADM2, retaining original identifiers and source levels. ADM3 is not included in this website. Taiwan Province uses the combined outline of 20 source counties and cities; Kinmen and Lienchiang (Matsu) are grouped under Fujian. Wuqiu's delegated administration by Kinmen is noted separately. These outlines also supplement China's ADM0. For ADM2, areas within the CHN ADM1 Hong Kong and Macao outlines are excluded from overlapping mainland units; unavailable SAR subdivisions are not invented. Other gaps and source-year differences remain documented. Unavailable levels are disabled. Oman ADM2 is included in this local review at the user’s request; its original “Other - Direct Permission” licence label and source evidence are retained, without claiming additional permission. No GADM geometries or weights are used.</p>
+    <h3>Updates and reproducibility</h3>
+    <p>The planned daily check is 08:00 Beijing time. A release is switched only after same-date files from all three sources, complete local-day checks, population-weight checks and independent numerical checks pass. A failed update retains the preceding verified release. Existing downloads and unchanged population weights are reused. The batch date and source shown on the page describe the data actually loaded. Local preparation does not imply online publication.</p>
+    <h3>Seven-day attributable fraction</h3>
+    <p>For each administrative area, daily native-grid MDA8 is population-weighted before entering the ERF. For batch 12 December 2026, lead +1 uses historical local dates 7–12 December and forecast 13 December; +2 uses history 8–12 December and forecasts 13–14 December; +3 uses history 9–12 December and forecasts 13–15 December. NASA GEOS-CF v2 analysis supplies historical hours through 09:00 UTC on 12 December. Missing later historical hours are supplied by the same 12 December 09 UTC NASA forecast. Historical inputs therefore include analysis and forecast-filled hours, rather than exclusively observed or analysis-only exposure.</p>
+    <p>The ns3_ns3_lag0_6_select ERF uses lag 0–6. AF = 100 × [1 − exp(−Σlag {F(exposure, lag) − F(reference, lag)})]. One shared set of 500 multivariate-normal ERF coefficient draws is used across sources and areas. Fixed references use 70 or 100 µg/m³ on each of seven days. Natural reference uses the supplied December background of each area: 2003–2023 monthly CAMS MDA8 climatology scaled by hist-nat/historical ratios, with source values unchanged. Fourteen retained hist-nat members are equally likely; one member is selected for each simulation and retained across all seven days and regions. No piControl files are used. Missing positive-population background coverage yields no Natural result.</p>
+    <p>Background values on the original 0.75° cells are transferred by cell membership to the nested NASA 0.25° grid, without smoothing, then weighted by the same population inside each complete administrative boundary. Results are the mean of 500 signed AF estimates and their 2.5th–97.5th percentiles. Negative estimates are retained. Saved ERF basis evaluation is limited to 0–300 µg/m³; original concentrations remain unchanged. The display boundaries at 2%, 4%, 6% and 8% are visual categories, not clinical warning thresholds. These outputs are attributable fractions, not numbers of deaths.</p>
+    <h3>Station validation view</h3>
+    <p>Historical data source: NASA GEOS-CF retains administrative-area results; OpenAQ shows 201 fixed monitoring sites. Each local date 7–12 December 2026 has at least 20 unflagged observed hours; the longest missing run is at most one hour, including across midnight. Each missing hour is replaced by the mean of its immediate observed neighbours. No extrapolation or model backfill is used. The 123 interpolated hours are retained as metadata; all daily series contain 24 hours after interpolation. This selected sample does not represent uniform global monitoring coverage. Original UTC and local interval boundaries are checked. Station-local time is used for observations and for the matched forecast cell; station time-zone offsets are checked against the forecast dates.</p>
+    <p>OpenAQ ppm values are converted with 1000 × 47.998 / 24.47; values already in µg/m³ are retained. Daily MDA8 uses 17 complete within-day windows. Each forecast source supplies the native cell containing the station coordinate; no spatial interpolation or bias correction is applied. The selected seven-day sequence combines observed history with the selected source's forecasts. Fixed 70, Fixed 100 and Natural use the same 500 ERF draws as the administrative demonstration. Natural uses the 14 retained hist-nat members' December values in the station's original 0.75° background cell, without population weighting. Negative AF is retained.</p>
+    <p>Station backgrounds use full ADM1 boundaries in countries containing selected sites, with full ADM0 outlines drawn more boldly. Global context elsewhere retains ADM0 overview. Administrative levels are hidden in Station mode. Hong Kong and Taiwan sites appear within China navigation; original OpenAQ country codes and station names are retained as source metadata. Click a point or choose a station to see the seven daily exposures used for the selected AF target. OpenAQ hourly data and model forecasts are not treated as interchangeable observations.</p>
+    <p>Observation source: <a href="https://openaq.org/" target="_blank" rel="noopener">OpenAQ</a>, with upstream providers Taiwan, Hong Kong, South Africa, Air4Thai, Korea Air Ministry of Environment, Hanoi Air Quality Monitoring Network and Umhverfisstofnun. Each station card links to its OpenAQ source and identifies the provider. Upstream terms and attribution remain applicable; an absent licence field is not asserted to grant additional rights. The website publishes derived daily values and AF, not API credentials or the downloaded hourly database.</p>
+    <h3>Sources and acknowledgements</h3>
+    <p><a href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts" target="_blank" rel="noopener">CAMS</a> · <a href="https://en.ilmatieteenlaitos.fi/silam-opendata-on-aws-s3" target="_blank" rel="noopener">FMI SILAM</a> · <a href="https://gmao.gsfc.nasa.gov/gmao-products/geos-cf/" target="_blank" rel="noopener">NASA GEOS-CF</a> · <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> · <a href="https://hub.worldpop.org/geodata/summary?id=80032" target="_blank" rel="noopener">WorldPop</a>. Contains modified Copernicus Atmosphere Monitoring Service information 2026. SILAM is licensed CC BY 4.0; WorldPop and boundary components retain their source-specific attribution and applicable CC BY / ODbL conditions. Population-derived adapted databases are distributed under ODbL. NASA/GMAO data use is acknowledged. No source-provider endorsement is implied.</p>
+  </div></dialog>
+
+
+<script defer src="display-extent.js?v=adm0-global-20261213-v1"></script>
+<script defer src="ui-panels.js?v=refs70-100-recovered-v3"></script>
+</body></html>

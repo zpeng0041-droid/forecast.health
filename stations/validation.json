@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "batch_date": "2026-12-12",
+  "n_stations": 201,
+  "history_days": 6,
+  "expected_hours_per_station": 144,
+  "imputed_hours": 123,
+  "flagged_hours": 0,
+  "n_simulations": 500,
+  "independent_AF_checks": 16281,
+  "maximum_logRR_error": 6.9389e-17,
+  "station_signature": "58fb7f6778114464343d1921e79b59f5ec8c8e45b9e299c7b643345bd47cf998"
+}

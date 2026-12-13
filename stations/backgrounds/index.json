@@ -1,0 +1,65 @@
+{
+  "CHN": {
+    "url": "/stations/backgrounds/CHN.json.gz",
+    "bytes": 580642,
+    "sha256": "a6d7c8c446fe4b6076827698cb5f2a35b886f43eb4257b30d5a36f0ad0cb7556",
+    "ADM0": 1,
+    "ADM1": 34
+  },
+  "KOR": {
+    "url": "/stations/backgrounds/KOR.json.gz",
+    "bytes": 113755,
+    "sha256": "fdb89019c200139d23d20c7b895e6bb1bd0ccd70eba9f29281ad5b6f31a66c2c",
+    "ADM0": 1,
+    "ADM1": 17
+  },
+  "ZAF": {
+    "url": "/stations/backgrounds/ZAF.json.gz",
+    "bytes": 6604253,
+    "sha256": "54f4c18cb9a4d34284605c5d74d249a7928471714b688c8d0d0af25061bd76ad",
+    "ADM0": 1,
+    "ADM1": 9
+  },
+  "THA": {
+    "url": "/stations/backgrounds/THA.json.gz",
+    "bytes": 1951670,
+    "sha256": "f4b7614aa2be1aeb8725af3731c7f9899ca13f8ba3cbf06495d60d119cb69a85",
+    "ADM0": 1,
+    "ADM1": 77
+  },
+  "VNM": {
+    "url": "/stations/backgrounds/VNM.json.gz",
+    "bytes": 317340,
+    "sha256": "5e17d74cfbcfa10d4e6556ab547c7296b2e358d7de673d5611b12b1406305d10",
+    "ADM0": 1,
+    "ADM1": 64
+  },
+  "ISL": {
+    "url": "/stations/backgrounds/ISL.json.gz",
+    "bytes": 1264612,
+    "sha256": "22705d918ed7602eaa7107c213d97eee01faea8cb58c1c2dfeadbed9644d69e2",
+    "ADM0": 1,
+    "ADM1": 8
+  },
+  "AUS": {
+    "url": "/stations/backgrounds/AUS.json.gz",
+    "bytes": 50060368,
+    "sha256": "1c9100919313b3c4b047f4e08330446d83f78c04819c4bed6d3dc8813d7fda94",
+    "ADM0": 1,
+    "ADM1": 9
+  },
+  "CYP": {
+    "url": "/stations/backgrounds/CYP.json.gz",
+    "bytes": 333894,
+    "sha256": "c670415666299ce444bc986b22f5147ec59f788eced50c8d70e3d519449cd025",
+    "ADM0": 1,
+    "ADM1": 6
+  },
+  "HUN": {
+    "url": "/stations/backgrounds/HUN.json.gz",
+    "bytes": 143958,
+    "sha256": "589a39defa8d041a8e16db52d9e7b39c5a90474fcb0533b2e46eb85b08746bfc",
+    "ADM0": 1,
+    "ADM1": 19
+  }
+}

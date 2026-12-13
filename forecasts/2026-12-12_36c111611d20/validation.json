@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "batch_date": "2026-12-12",
+  "target_dates": [
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "sources": [
+    "cams",
+    "silam",
+    "nasa"
+  ],
+  "independent_grid_day_comparisons": 558,
+  "maximum_absolute_error": 8.526512829121202e-14,
+  "regional_checks": {
+    "cams": {
+      "regions_including_world": 52615,
+      "missing_values": 351
+    },
+    "silam": {
+      "regions_including_world": 52615,
+      "missing_values": 351
+    },
+    "nasa": {
+      "regions_including_world": 52615,
+      "missing_values": 351
+    }
+  },
+  "population_conservation": {
+    "source_population": 8266066592.5630875,
+    "target_population": {
+      "cams": 8266066592.5630884,
+      "silam": 8266066592.5630884,
+      "nasa": 8266066592.5630884
+    },
+    "relative_difference": {
+      "cams": 1.15372203e-16,
+      "silam": 1.15372203e-16,
+      "nasa": 1.15372203e-16
+    }
+  },
+  "signature": "36c111611d201973e80810ca6eecc6b41744f59a65a10ec56164c8dee6cf25d1"
+}

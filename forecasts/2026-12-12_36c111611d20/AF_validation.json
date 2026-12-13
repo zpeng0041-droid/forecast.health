@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "batch_date": "2026-12-12",
+  "af_signature": "950e5290a92706c03da23186b27d5689efd7eb7cae41c4cee70ebbb16e2bfb6a",
+  "layers": 609,
+  "sources": [
+    "cams",
+    "silam",
+    "nasa"
+  ],
+  "references": [
+    "fixed60",
+    "histnat"
+  ],
+  "n_simulations": 500,
+  "independent_comparisons": 16308,
+  "maximum_logRR_error": 7.97972798949331e-17,
+  "full_simulation_recomputation_cases": 54,
+  "maximum_AF_percentage_error": 4.99786301233485e-09,
+  "all_1827_payloads_checked": true,
+  "history_validation_passed": true,
+  "original_background_values_unchanged": true,
+  "only_hist_nat": true,
+  "member_count": 14,
+  "counts_including_overlapping_layers": {
+    "fixed60_valid": 472482,
+    "fixed60_negative": 72838,
+    "histnat_valid": 472482,
+    "histnat_negative": 7071,
+    "fixed60_missing": 1053,
+    "histnat_missing": 1053
+  },
+  "AF_mean_percentage_range": {
+    "fixed60": [
+      -11.19386792,
+      14.49046005
+    ],
+    "histnat": [
+      -9.15607193,
+      16.26266124
+    ]
+  }
+}
