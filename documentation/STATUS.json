@@ -46,5 +46,8 @@
   "station_selection": "each local day >=20 unflagged observed hours; max gap 1h",
   "station_imputation": "mean of immediately bracketing observed hours",
   "reference_R_value_comparisons": 883494,
-  "concentration_chart_days": 7
+  "concentration_chart_days": 7,
+  "ADM0_close_zoom_full_geometry": true,
+  "ADM0_full_detail_zoom_threshold": 4,
+  "analytical_data_unchanged_by_zoom_fix": true
 }

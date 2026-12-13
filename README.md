@@ -15,3 +15,5 @@
 forecasts为已验证行政区结果；stations为站点结果和背景；source_code为公开代码副本；documentation为方法及上传说明。凭证、原始小时数据、ERF二进制和人口权重均留在上传目录外。
 
 本次未配置定时更新、未提交或推送GitHub。使用GitHub Desktop复制后Commit，再Push origin；仓库Pages使用GitHub Actions。
+
+放大到4级及以上，全球/大洲ADM0自动按视野加载同版本完整坐标，保留原shapeID和科学结果；真实湖泊和完整源文件中的缺口保留。首次加载取决于源站网络。完整边界通过原有固定版本链接与SHA256验证，不增加全球完整边界上传包。
