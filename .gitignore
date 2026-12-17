@@ -1,5 +1,0 @@
-.env*
-.dev.vars*
-*.log
-*.part
-__pycache__/
