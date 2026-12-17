@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Ozone Forecast Atlas</title><meta name="theme-color" content="#103c39">
+<link rel="stylesheet" href="style.css"><script defer src="atlas.js?v=eq4"></script></head>
+<body>
+<header><a href="./" class="brand">OZONE <b>FORECAST ATLAS</b></a><div class="edition">GLOBAL OZONE &amp; HEALTH</div><button id="about">Methods &amp; about <span>↗</span></button></header>
+<main>
+<nav><h2>Explore</h2>
+<button id="air" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3"/></svg><span>Air pollution<small>Ozone MDA8</small></span></button>
+<button id="health" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>Health risk<small>Attributable fraction</small></span></button>
+<div class="batch"><label>Forecast batch date</label><strong>12 Dec 2026</strong></div></nav>
+<section>
+<div class="head"><div><div class="kicker" id="eyebrow">OZONE MDA8</div><h1 id="title">World</h1></div>
+<div id="levels" class="switch" aria-label="Region level"><button aria-pressed="true">ADM0</button><button>ADM1</button><button>ADM2</button></div>
+</div>
+<div id="map"><canvas id="canvas" aria-label="Interactive ozone map. Drag to move, scroll to zoom." tabindex="0"></canvas>
+<div id="progress" role="status">Preparing map…</div>
+<div class="controls"><button id="reset" title="World view" aria-label="World view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div class="legend"><b id="met"></b><div id="bar"></div><div id="ticks"></div><small><i></i>No data</small></div>
+<div id="tip" hidden></div><article hidden id="card"></article>
+</div>
+<div class="timeline"><div><label>Target local date</label><strong id="date"></strong></div><div id="days" class="switch"><button aria-pressed="true">+1 <span>13 Dec</span></button><button>+2 <span>14 Dec</span></button><button>+3 <span>15 Dec</span></button></div></div>
+<footer>Terrae 2026.10 · © OpenStreetMap contributors · <button id="lic">Sources &amp; licences</button></footer>
+</section>
+<aside><h2>Map settings</h2>
+<label for="scope">Geographic scope</label><select id="scope"><option value="">World</option></select>
+<label for="sub" hidden>Subregion</label><select id="sub" hidden></select>
+<label for="country">Country / region</label><select id="country"><option value="">All countries &amp; regions</option></select>
+<label id="searchLabel" for="search">Find an area</label><div class="searchbox"><input id="search" autocomplete="off" placeholder="Search by name or ISO" type="search"><div id="hits" hidden></div></div>
+<hr>
+<label for="model">Forecast source</label><select id="model"><option value="cams">CAMS</option><option value="silam">FMI SILAM</option><option value="nasa">NASA GEOS-CF</option></select>
+<div id="risk" hidden>
+<label for="ref">Reference exposure</label><select id="ref"><option value="histnat">Natural background · hist-nat</option><option value="fixed70">70 µg/m³</option><option value="fixed100">100 µg/m³</option></select></div>
+<label>Projection</label><div class="switch" id="projection"><button aria-pressed="true">Equal Earth</button><button>Globe</button></div>
+</aside></main>
+<dialog id="methods"><button class="close" aria-label="Close">×</button><div class="kicker">OZONE FORECAST ATLAS</div>
+<h2>Methods &amp; about</h2>
+<p>This research snapshot uses the 12 December 2026 batch for local dates 13–15 December. It is intended for comparison, not clinical guidance or official warnings.</p>
+<h3>Air pollution</h3><p>CAMS (0.4°, 00 UTC), FMI SILAM (0.2°) and NASA GEOS-CF (0.25°, 09 UTC) are processed separately. Each CAMS value represents three successive hours. SILAM hours end at the timestamp. NASA hours are labelled at the midpoint. CAMS mass fractions are multiplied by 1.184 × 10⁹. NASA mole fractions are multiplied by 10⁹ × 47.998 / 24.47. SILAM retains its reported µg/m³.</p>
+<p>Each grid uses fixed whole-hour standard offsets. MDA8 is the largest of 17 eight-hour averages within a complete 24-hour local day. Population weights use the fraction of each WorldPop 2026 pixel intersecting the area on each model grid. Coverage extends from 60°S to 84°N. Colours saturate at 200 µg/m³. Values retain their full range.</p>
+<h3>Health risk</h3><p>Regional daily MDA8 enters the OVB concentration–lag surface at lags 0–6. NASA GEOS-CF analysis supplies 7–12 December with same-batch NASA forecasts filling unavailable end hours. A lead of +1, +2 or +3 uses six, five or four history days respectively, followed by the chosen forecast.</p>
+<p>AF = 100 × [1 − exp(−Δlog RR)]. The signed mean and 2.5th–97.5th percentiles use 500 ERF draws. Each of four hist-nat models contributes 125 draws. Within each model, we sample one December background member per draw with equal probability and use it for all seven days. Fixed references use 70 or 100 µg/m³ on all seven days. Colour bins are for display only.</p>
+
+<h3>Map &amp; sources</h3><p>Project-specific groupings use Terrae Reference 2026.10 medium land boundaries. These are research areas, not official boundaries. The <a href="boundaries.txt">boundary notes</a> document changes, including whole-district assignments across disputed areas. Overview shapes simplify shared edges. Detail tiles and calculations use the medium source geometry.</p>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://github.com/terraecore/world-administrative-boundaries">Terrae</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · <a href="https://hub.worldpop.org/geodata/summary?id=80032">WorldPop</a> · <a href="https://unstats.un.org/unsd/methodology/m49/">UN M49</a></p>
+<p>Contains modified <a href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts">Copernicus Atmosphere Monitoring Service</a> information 2026. <a href="https://en.ilmatieteenlaitos.fi/silam-opendata-on-aws-s3">FMI SILAM</a> · <a href="https://gmao.gsfc.nasa.gov/gmao-products/geos-cf/">NASA GMAO</a>.</p></dialog>
+</body></html>

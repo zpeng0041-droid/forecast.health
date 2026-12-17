@@ -1,0 +1,21 @@
+Ozone Forecast Atlas • Boundary notes • 12 Dec 2026 research snapshot
+
+Terrae Reference 2026.10 medium, land polygons derived from OpenStreetMap.
+© OpenStreetMap contributors. Terrae database and modified spatial database under ODbL 1.0.
+https://github.com/terraecore/world-administrative-boundaries
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The research grouping represents a project choice. It does not establish sovereignty, legal jurisdiction or official map approval. Some source units are undivided or special areas. ADM levels have different local meanings. All statistics use the adjusted ADM2 polygons aggregated by parent. Map displays are clipped to 60°S–84°N. The compressed data files and this description accompany the adapted database.
+
+Project groupings
+• CHN incorporates Hong Kong (18 districts, Lok Ma Chau Loop grouped with Yuen Long), Macao (eight areas), and Taiwan (20 county or city areas retained). Kinmen except Wuqiu joins Quanzhou, Lienchiang joins Fuzhou, and Wuqiu including Daqiu joins Putian.
+• The offshore components in the Diaoyu/Senkaku group are grouped with Yilan, the Dongsha/Pratas components with Shanwei, and SA-SPRATLY with Nansha District, Hainan. No sea areas are added.
+• Eastern China–India sector. Twenty entire Terrae districts are assigned by the project's point-based convention. The source names below identify the original units. This approximation can include territory outside the Terrae dispute polygon and omit parts of that polygon. The gazetteer locations do not define administrative polygons.
+  Shannan: Bichom, Kamle, Keyi Panyor, Kra Daadi, Kurung Kumey, Lower Subansiri, Pakke-Kessang, Papum Pare, Sonitpur, Tawang, Upper Subansiri, West Kameng.
+  Nyingchi: Anjaw, Dibang Valley, East Siang, Lower Dibang Valley, Lower Siang, Shi Yomi, Siang, Upper Siang.
+  Upper Subansiri contains point evidence linked to both cities. The project assigns it to Shannan. Other Indian districts retain their original grouping.
+
+Data files
+names.gz contains three ordered arrays of areas. Each ADM1/2 row refers to its parent by zero-based index. tiles.gz lists 15-degree detail tiles. Each gzip JSON tile contains polygons [ADM2 index, ring, ...]. Each ring is [boundary runs, delta coordinates]. Longitude and latitude integers use 1e-7° for detail, 1e-5° for base maps. Decode cumulative pairs separately within each ring. The first ring is exterior. Overview maps use simplified shared boundaries and omit some small islands. Source medium geometry has already been generalized by Terrae.
+Forecast files contain gzip-compressed little-endian Float32 data in row order. History has six columns. Model forecasts have three. AF files have three leads each with mean, 2.5th, 97.5th percentiles. NaN is missing.
